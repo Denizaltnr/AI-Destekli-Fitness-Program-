@@ -1,0 +1,157 @@
+Build the entire frontend of the AI Diet & Fitness Planner web app for Turkey.
+
+The backend is already running on Express.js + Drizzle + Replit Auth.  
+Now create the FULL frontend layer with all screens, all buttons, all user flows, and all UI logic in Turkish.
+
+GENERAL REQUIREMENTS:
+- Framework: React (Vite or existing setup, use what the project already uses)
+- Styling: TailwindCSS
+- All text must be Turkish
+- Price model will be based on Türkiye market (₺ currency)
+- Use clean, modern UI
+- Everything must be reachable through the web interface (no hidden endpoints)
+- Use components and pages clearly
+- Handle all API calls to existing Express.js endpoints
+- The design must be mobile-friendly
+
+------------------------------------------
+### 1. ANA NAVBAR / HEADER
+Create a top navbar with these items:
+- Logo (“AI FitPlan”)
+- “Ana Sayfa”
+- “Plan Oluştur”
+- “Haftalık Takip”
+- “Profilim”
+- Sağda: “Giriş Yap / Çıkış Yap” (Replit Auth)
+
+Navbar motif: simple, white background, shadow-sm, rounded.
+
+------------------------------------------
+### 2. ANA SAYFA (Landing Page)
+Sections:
+- Hero alanı: “Kişiye Özel AI Diyet ve Fitness Planı”
+- Alt metin: “Yapay zeka ile tamamen sana özel plan oluştur. Sağlıklı yaşam artık çok kolay!”
+- Buton: **“Planımı Oluştur”**
+- 3 özellik kartı:
+    - ⚡ Hızlı Plan Oluşturma
+    - 🥗 Kişiye Özel Diyet
+    - 🏋️ Haftalık Takip Paneli
+- Alt bilgi: “Türkiye’deki kullanıcılar için optimize edilmiştir.”
+
+------------------------------------------
+### 3. PLAN OLUŞTURMA SAYFASI (Main Feature)
+Add a step-based wizard UI:
+
+STEP 1 — Kullanıcı Tercihleri
+- Günlük Kalori Hedefi
+- Diyet Tercihleri (vegan, vejetaryen, ketojenik, normal)
+- Fitness Hedefi (kilo verme, kilo alma, form koruma)
+- Bütçe Tercihi (₺ düşük, orta, yüksek)
+- Hareket seviyesi (az, orta, yüksek)
+- “İlerle” butonu
+
+STEP 2 — AI Plan Oluşturma
+- Yüklenen kullanıcı tercihlerini backend’e gönder
+- Backend: “/ai/generate-plan”
+- Loading animasyonu
+- Üretilen AI planı sağda göster:
+    * Günlük öğün listesi
+    * Haftalık spor programı
+    * Makro dağılımı
+- “Planı Kaydet” butonu
+- “Yeniden Oluştur” butonu
+
+STEP 3 — Kaydedildi Ekranı
+- Başarılı mesaj: “Planın başarıyla oluşturuldu!”
+- Buton: “Haftalık Takip Paneline Git”
+
+------------------------------------------
+### 4. HAFTALIK TAKİP PANELİ
+Components:
+- Günlük alınan kalori girme kutusu
+- Günlük yapılan spor süresi
+- Haftalık özet kartları
+- AI’dan yeni öneri alma butonu: “Haftalık Değerlendir ve Öneri Al”
+- Backend endpoint: /ai/weekly-review
+- Grafik: (kütüphane olarak Recharts kullanılabilir)
+    * Haftalık kalori grafiği
+- Kullanıcının oluşturduğu planı da burada göster:
+    * Günlük plan
+    * Spor önerileri
+    * Su tüketimi önerisi
+
+------------------------------------------
+### 5. PROFİL SAYFASI
+Fields (editable):
+- İsim
+- Yaş
+- Kilo
+- Boy
+- Diyet tercihleri
+- Alerjiler
+- Günlük kalori hedefi
+- Fitness hedefi
+Add:
+- “Kaydet” butonu → PATCH /api/user
+- “Planlarım” alt sekmesi (geçmiş planları listele)
+
+------------------------------------------
+### 6. TÜM GEREKLİ COMPONENTLER
+Create:
+- Card component
+- Button component
+- Step wizard component
+- Modal
+- Loading spinner
+- Input + Select components
+- Alert/Toast for success/error
+
+------------------------------------------
+### 7. TÜRKİYE'YE UYGUN FİYATLANDIRMA SAYFASI (İsteğe Bağlı)
+Create a plan comparison page:
+- “Standart Paket – ₺79/ay”
+- “Premium Paket – ₺129/ay”
+- “AI Ultra Paket – ₺199/ay”
+Button: “Hemen Başla”
+Integrate payment button placeholder.
+
+------------------------------------------
+### 8. TÜM ROUTER YAPISI
+React Router:
+- /
+- /plan-olustur
+- /haftalik-takip
+- /profil
+- /fiyatlandirma
+
+------------------------------------------
+### 9. API ENTEGRASYONLARI (Frontend)
+Implement fetch logic for:
+- GET /api/user
+- PATCH /api/user
+- POST /ai/generate-plan
+- POST /ai/weekly-review
+- GET /api/plans
+- POST /api/plans
+
+Include loading and error handling.
+
+------------------------------------------
+### 10. SON DÜZENLEMELER
+- Sayfalar arası geçiş animasyonları
+- Mobil responsive düzen
+- Modern UI ile temiz görünüm
+- Türkçe dil kurallarına uygun yazılar
+- Tüm butonlar, linkler, sayfalar aktif çalışır durumda olsun
+
+------------------------------------------
+
+Deliver:
+- All pages
+- All components
+- Full routing
+- Tailwind styling
+- API integration
+- Replit-compatible file structure
+
+Now build the entire frontend with these instructions.

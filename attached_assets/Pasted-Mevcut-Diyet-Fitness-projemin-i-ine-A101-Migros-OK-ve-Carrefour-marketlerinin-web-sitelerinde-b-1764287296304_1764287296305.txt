@@ -1,0 +1,122 @@
+Mevcut Diyet & Fitness projemin içine A101, Migros, ŞOK ve Carrefour marketlerinin web sitelerinde bulunan TÜM ürünleri (isim + fiyat + kategori + ürün linki + görsel) toplayan gelişmiş bir scraper sistemi entegre et. Bu scraper, tek tıkla tüm veriyi çekebilecek şekilde optimize edilsin ve mevcut Alışveriş Listesi bölümüne entegre edilsin.
+
+────────────────────────
+1) BACKEND – Scraper Modülü
+────────────────────────
+
+backend klasörü içine “scraper.py” dosyası oluştur ve aşağıdaki özellikleri ekle:
+
+### A) Her market için ayrı scraper fonksiyonları yaz:
+- scrape_a101()
+- scrape_migros()
+- scrape_sok()
+- scrape_carrefour()
+
+### B) Her fonksiyon şu verileri toplasın:
+- ürün adı
+- fiyat
+- ürün sayfası linki
+- ürün görseli
+- kategori
+- market adı
+
+### C) Veri yapısı:
+Toplanan tüm ürünler tek listede birleşsin:
+
+[
+  {
+    "market": "A101",
+    "name": "...",
+    "price": 39.90,
+    "category": "Süt Ürünleri",
+    "image": "https://...",
+    "url": "https://..."
+  },
+  {
+    "market": "Migros",
+    "name": "...",
+    ...
+  }
+]
+
+### D) Tüm kategorileri otomatik tara:
+- Sadece belirli ürünleri değil,
+- Market sitesindeki tüm kategorileri bul,
+- Her kategorideki ürün sayfalarını gez,
+- Tüm ürünleri scrape et.
+
+### E) Performans:
+- requests + BeautifulSoup mümkünse
+- sayfa çok dinamikse selenium fallback ekle
+- gereksiz istek atma (rate-limit koruması)
+- try/except ekle → hata olursa ürün atla
+
+### F) Kaydetme:
+Tüm ürünler backend klasöründe "all_products.json" dosyasına kaydedilsin.
+
+────────────────────────
+2) BACKEND API ENTEGRASYONU
+────────────────────────
+
+Mevcut backend app.py dosyasına şu endpointleri ekle:
+
+### 1) GET /api/scrape-all
+Tüm scraper fonksiyonlarını ardışık çalıştır → all_products.json günceller.
+
+### 2) GET /api/products
+all_products.json dosyasını frontend’e döndürür.
+
+CORS açık olsun.  
+Mevcut backend fonksiyonlarına dokunma.
+
+────────────────────────
+3) FRONTEND ENTEGRASYONU
+────────────────────────
+
+Mevcut Diyet & Fitness arayüzüne yeni bir sekme/bölüm ekle:
+
+### A) Arayüz Bölümü:  
+**“Market Ürünleri & En Ucuz Fiyat Karşılaştırma”**
+
+Bu bölümde:
+
+- “Tüm Ürünleri Güncelle” butonu → `/api/scrape-all` tetikler.
+- Arama kutusu → ürün adı yazılınca listeden filtreler.
+- Liste şu bilgileri göstersin:
+  • ürün adı  
+  • en düşük fiyat  
+  • en ucuz market  
+  • tüm marketlerdeki fiyatlar (dropdown olarak)
+
+### B) Alışveriş Listesi Entegrasyonu:
+Alışveriş Listesi’ne ürün eklenince:
+
+1) /api/products üzerinden tüm ürün datası alınır  
+2) Eklenen ürün için tüm marketlerdeki fiyatlar bulunur  
+3) Kullanıcıya “en ucuz market” önerisi gösterilir  
+4) Sepetin toplam fiyatı otomatik hesaplanır  
+
+### C) UI:
+- modern kart tasarımı
+- responsive grid
+- kategori filtre butonları (yukarıda listelenen kategoriler backend JSON’dan otomatik çıkacak)
+
+────────────────────────
+4) OTOMASYON
+────────────────────────
+
+- Scraper sadece butonla tetiklensin (performans için)
+- Frontend güncellenmiş JSON’u otomatik okusun
+- Mevcut diyet-plan / fitness özelliklerine dokunma
+- Var olan tasarım bozulmasın; yeni sekme ekleme mantığı ile entegre et
+
+────────────────────────
+5) SON TALEP
+────────────────────────
+
+Tüm yeni dosyaları oluştur,
+mevcut dosyaları gerekli noktalardan düzenle,
+kodları direkt projeye eklenebilir şekilde oluştur.
+
+Hiçbir mevcut özelliği bozma.
+
